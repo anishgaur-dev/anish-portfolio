@@ -7,8 +7,8 @@ const RESUME_URL = "/Anish_Gaur_Resume.pdf";
 
 const skills = [
   "HTML5", "CSS3", "JavaScript", "React", "Node.js",
-  "Python", "Java", "MongoDB", "Panda", "NumPy", "SQL", "REST APIs",
-  "Streamlit", "Git", "GitHub"
+  "Python", "Java", "MongoDB", "Pandas", "SQL",
+  "REST APIs", "Streamlit", "Git", "GitHub"
 ];
 
 const internships = [
@@ -45,6 +45,26 @@ const internships = [
 const projects = [
   {
     number: "01",
+    title: "FinancePilot",
+    type: "FULL-STACK FINANCE PLATFORM",
+    description:
+      "A full-stack personal finance management application built with React and Django. Track income and expenses, manage budgets and savings goals, explore financial analytics, export transactions to CSV, and generate monthly PDF reports.",
+    tech: [
+      "React",
+      "Django",
+      "Python",
+      "PostgreSQL",
+      "JWT",
+      "Recharts"
+    ],
+    link: "https://github.com/anishgaur-dev/FinancePilot",
+    demoLink: "https://finance-pilot-gules.vercel.app/",
+    label: "VIEW ON GITHUB",
+    demoLabel: "LIVE DEMO",
+    featured: true
+  },
+  {
+    number: "02",
     title: "AI Job Hunter",
     type: "AI / JOB AUTOMATION",
     description:
@@ -55,7 +75,7 @@ const projects = [
     featured: true
   },
   {
-    number: "02",
+    number: "03",
     title: "CareX AI",
     type: "AI HEALTHCARE PLATFORM",
     description:
@@ -63,7 +83,7 @@ const projects = [
     tech: ["Node.js", "MongoDB", "Python", "REST API"]
   },
   {
-    number: "03",
+    number: "04",
     title: "TraveVault",
     type: "SECURE DOCUMENT PLATFORM",
     description:
@@ -71,7 +91,7 @@ const projects = [
     tech: ["Node.js", "MongoDB", "Authentication", "Security"]
   },
   {
-    number: "04",
+    number: "05",
     title: "Car Buying & Selling Website",
     type: "WEB DEVELOPMENT",
     description:
@@ -79,7 +99,7 @@ const projects = [
     tech: ["Web Development", "Frontend", "Backend"]
   },
   {
-    number: "05",
+    number: "06",
     title: "Traceable Document Management System",
     type: "SOFTWARE DEVELOPMENT",
     description:
@@ -87,7 +107,7 @@ const projects = [
     tech: ["Web Development", "Database", "Management"]
   },
   {
-    number: "06",
+    number: "07",
     title: "Business Website Development",
     type: "CLIENT PROJECTS",
     description:
@@ -412,7 +432,7 @@ function App() {
             <div className="stats-grid">
               {[
                 ["02", "Internships"],
-                ["06+", "Projects"],
+                ["07+", "Projects"],
                 ["03+", "Client Websites"],
                 ["200+", "Students Led"]
               ].map(([value, label], index) => (
@@ -542,16 +562,31 @@ function App() {
                   ))}
                 </div>
 
-                {project.link ? (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="project-link"
-                  >
-                    {project.label} ↗
-                  </a>
-                ) : (
+                {project.link && (
+                  <div className="project-actions">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-link"
+                    >
+                      {project.label || "VIEW ON GITHUB"} ↗
+                    </a>
+
+                    {project.demoLink && (
+                      <a
+                        href={project.demoLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-link"
+                      >
+                        {project.demoLabel || "LIVE DEMO"} ↗
+                      </a>
+                    )}
+                  </div>
+                )}
+
+                {!project.link && (
                   <span className="project-link project-private">
                     PROJECT DETAILS AVAILABLE ON REQUEST
                   </span>
